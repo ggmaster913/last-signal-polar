@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полюс · Планы станции</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b25;color:#e3edf3;font:16px/1.5 system-ui}main{max-width:1180px;padding:32px 32px 70px;margin:auto}h1{font-size:clamp(26px,4vw,47px);letter-spacing:-.03em;line-height:1.04;margin:12px 0 20px}p{max-width:75ch;color:#adc0d3}small{font:600 13px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:#81dfcb}nav{display:flex;flex-wrap:wrap;gap:7px;margin:26px 0 12px}a{color:#7eead9}nav a{font:600 15px system-ui;text-decoration:none;padding:9px 13px;border:1px solid #446074;color:#d4e4f2;border-radius:4px}nav a:hover,nav a.active{background:#80edd6;color:#102124;border-color:transparent}img{width:100%;display:block}figure{padding:0;margin:0}footer{border-top:1px solid #344655;padding-top:22px}strong{color:#7de2cd} @media(max-width:640px){main{padding:20px 10px}nav a{font-size:13px}}
+</style>
+<main><small>Последний сигнал　/　18</small>
+<h1>Планы станции «Полюс»</h1>
+<p>Шесть этажей, 52 тумбы и 104 выдвижных ящика. <strong>Зелёный номер</strong> отмечает тумбу, линия показывает, куда выезжают ящики. Встань на точку у конца линии и посмотри на ручку. Нажми E, отпусти и удерживай E, чтобы забрать находку.</p>
+<nav aria-label="Этаж"></nav>
+<figure><a id="zoom"><img alt="План этажа"></a></figure>
+<footer>Нажми на план, чтобы открыть его в полном размере. <a href="drawers.json">Координаты и результаты проверки</a>
+<p>Схемы построены по трёхмерным моделям и границам препятствий на уровне игрока. На плане мастерских проходы уже открыты. Временные эффекты, движущиеся персонажи и прозрачное стекло не показаны.</p></footer></main>
+<script>
+const floors=[[1,'Шлюз'],[-1,'Энергоблок'],[-4,'Мастерские'],[-3,'Шахта'],[-2,'Лаборатории'],[2,'Жилой модуль']]
+const nav=document.querySelector('nav'),zoom=document.getElementById('zoom'),image=document.querySelector('img')
+for(const [f,title] of floors){
+const a=document.createElement('a');a.textContent=(f>0?'+':'')+f+'  '+title;a.href='#'+f;nav.append(a)
+}
+function render(){
+const [id,label]=floors.find(([f])=>'#'+f===location.hash)||floors[0]
+for(const a of nav.children)a.classList.toggle('active',a.hash==='#'+id)
+image.alt=label;zoom.href=image.src='map'+id+'.png'
+}
+window.onhashchange=render;render()
+</script></html>

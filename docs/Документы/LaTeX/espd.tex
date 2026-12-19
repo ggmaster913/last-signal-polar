@@ -1,0 +1,84 @@
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}
+\usepackage[russian]{babel}
+\usepackage[a4paper,left=25mm,right=17mm,top=31mm,bottom=20mm]{geometry}
+\usepackage{fancyhdr,titlesec,indentfirst,graphicx,array,tabularx,booktabs,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\input{student}
+\definecolor{ocean}{HTML}{153F4A}
+\definecolor{cold}{HTML}{355B68}
+\newcommand{\product}{ПОСЛЕДНИЙ СИГНАЛ}
+\newcommand{\version}{Сборка 18}
+\newcommand{\course}{Генеративный искусственный интеллект: модели и методы}
+\hypersetup{pdftitle={Последний сигнал. \kind},pdfauthor={Учебный проект},pdfsubject={Большое домашнее задание, 2026}}
+\setlength{\parindent}{11mm}
+\setlength{\parskip}{4pt}
+\linespread{1.13}
+\setlength{\emergencystretch}{2.4em}
+\widowpenalty=10000 \clubpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{31pt}
+\setlength{\headsep}{10pt}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyhead[C]{\thepage\\[-2pt]{\small\identifier}}
+\fancyhead[L]{\small\color{cold}Последний сигнал}
+\fancyhead[R]{\small\color{cold}\version}
+\titleformat{\section}{\centering\large\bfseries\color{ocean}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ocean}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{4pt}{7pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\newcommand{\fulltitle}{\begin{center}
+{\normalsize Национальный исследовательский ядерный университет «МИФИ»}\\[1.2mm]
+{\small Большое домашнее задание по курсу «\course»}
+\end{center}}
+\newcommand{\titleblock}{\begin{center}
+{\large Программа для ЭВМ}\\[6mm]
+{\fontsize{21}{26}\selectfont\bfseries\color{ocean}\product}\\[3mm]
+{\large Последняя выжившая}\\[9mm]
+{\Large\kind}
+\end{center}}
+\newcommand{\cityyear}{\vfill\begin{center}Москва\\2026\end{center}}
+\newcommand{\front}{
+\hypersetup{pageanchor=false}\thispagestyle{empty}
+\begin{Form}\fulltitle\vspace{7mm}
+\noindent\hfill\begin{minipage}{73mm}
+УТВЕРЖДАЮ\\[1mm]Преподаватель\\[6mm]
+\rule{27mm}{.35pt}\quad А.\,А.~Кузьмин\\[3mm]
+«\rule{7mm}{.35pt}» \rule{27mm}{.35pt} 2026~г.
+\end{minipage}
+\vfill\titleblock
+\begin{center}Лист утверждения\\[3mm]\identifier-ЛУ\end{center}
+\vfill\noindent\begin{minipage}{\textwidth}
+Разработал\\[2mm]Студент группы \groupcode\\[6mm]
+\rule{31mm}{0.35pt}\hspace{6mm}\student\\[3mm]
+«\rule{7mm}{.35pt}» \rule{27mm}{.35pt} 2026~г.
+\end{minipage}\cityyear\end{Form}
+\clearpage\setcounter{page}{1}\hypersetup{pageanchor=true}
+\thispagestyle{empty}\fulltitle\vspace{9mm}
+\noindent Лист утверждения\\\identifier-ЛУ
+\vfill\titleblock
+\begin{center}\identifier\\[6mm]Листов \pageref{lastpage}\\[8mm]\version\end{center}
+\vfill\cityyear\clearpage}
+\newcommand{\entry}[2]{\par\noindent\hyperref[#2]{#1}\nobreak\dotfill\nobreak\pageref{#2}}
+\newcommand{\smallhead}[1]{\par\smallskip\noindent{\color{ocean}\bfseries #1}\par\nobreak}
+\newcommand{\hdr}[1]{\textbf{\color{ocean}#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabsetup}{\small\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4.5pt}}
+\newcommand{\shot}[3][.91]{\par\begin{center}\includegraphics[width=#1\textwidth]{figures/#2.jpg}\\[1pt]{\small\color{cold}#3}\end{center}}
+\newcommand{\pair}[3]{\par\begin{center}\includegraphics[width=.492\textwidth]{figures/#1.jpg}\hfill\includegraphics[width=.492\textwidth]{figures/#2.jpg}\\[2pt]{\small\color{cold}#3}\end{center}}
+\newcommand{\source}[2]{\href{#1}{\textcolor{ocean}{\underline{#2}}}}
+\newcommand{\emptyline}{\rule{0pt}{10mm}&&&&&&&&&\\\hline}
+\newcommand{\registry}{\clearpage\section*{Лист регистрации изменений}\label{lastpage}
+\begin{center}
+\setlength{\tabcolsep}{0pt}
+\newcommand{\vertical}[1]{\rotatebox[origin=c]{90}{\makebox[46mm][l]{\quad ##1}}}
+\footnotesize
+\begin{tabular}{|*{10}{>{\centering\arraybackslash}m{16.2mm}|}}
+\hline
+&\multicolumn{4}{c|}{Номера листов (страниц)}&&&&&\\\cline{2-5}
+\vertical{Изменение}&\vertical{изменённых}&\vertical{заменённых}&\vertical{новых}&\vertical{аннулированных}&\vertical{Всего листов}&\vertical{№ документа}&\vertical{Входящий № и дата}&\vertical{Подпись}&\vertical{Дата}\\\hline
+\emptyline\emptyline\emptyline\emptyline\emptyline
+\emptyline\emptyline\emptyline\emptyline\emptyline
+\emptyline\emptyline\emptyline\emptyline\emptyline
+\end{tabular}\end{center}}

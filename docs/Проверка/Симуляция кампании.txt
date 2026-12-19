@@ -1,0 +1,74 @@
+Alice {
+  idle: [ 0, [], 0, [], undefined ],
+  near: [ 3, [ 'light' ], 0, [ 'light' ], 2.3 ],
+  gift: [ 1, [ 'med' ], 1, [], undefined ],
+  ammo: [ 2, [ 'loot' ], 2, [], undefined ],
+  miss: [ 0, [], 0, [], undefined ],
+  clean: [ 4, [ 'sharp' ], 0, [], undefined ],
+  hurt: [ 5, [ 'breathe' ], 0, [], undefined ],
+  scared: [ 5, [ 'breathe' ], 0, [], undefined ],
+  mid: [ 4, [ 'steady' ], 0, [], undefined ],
+  poor: [ 0, [], 0, [], undefined ],
+  far: [ 0, [], 0, [], undefined ]
+}
+Auto respawn OK [
+  true,       'leave',
+  100,        23,
+  true,       true,
+  [ '-2_0' ], 1,
+  1,          -15,
+  'scene'
+]
+city city 4 [ 'choose', 435, 46, 1 ] [
+  0, 14, 14, 14, 14, 10, 5, 5, 5, 5, 5,
+  5,  5,  3,  3,  3,  0, 0, 0, 0, 0, 2,
+  2,  0,  0,  0,  0,  0, 0, 0, 4, 3, 0,
+  3,  3,  0,  0,  5,  5, 5, 0, 0, 1, 1,
+  1
+] [
+  'alice:scream',  'alice:trapped',
+  'alice:trapped', 'alice:foot',
+  'alice:follow',  'alice:lab',
+  'alice:cover',   'alice:loot',
+  'alice:dodge',   'alice:light',
+  'alice:stagger', 'alice:relay',
+  'alice:hurry',   'alice:loot',
+  'alice:slow',    'alice:empty',
+  'alice:cover',   'alice:pleading'
+]
+saved saved 4 [ 'board', 444, 7, 14 ] [
+  0, 14, 14, 14, 14, 11, 6, 6, 6, 6, 6,
+  6,  6,  4,  4,  4,  0, 0, 0, 0, 0, 2,
+  0,  0,  0,  0,  0,  0, 0, 0, 4, 3, 0,
+  3,  3,  0,  0,  5,  5, 5, 0, 0, 0, 0,
+  0,  0, 14
+] [
+  'alice:scream',   'alice:trapped',
+  'alice:trapped',  'alice:foot',
+  'alice:follow',   'alice:lab',
+  'alice:cover',    'alice:loot',
+  'alice:dodge',    'alice:light',
+  'alice:relay',    'alice:hurry',
+  'alice:loot',     'alice:slow',
+  'alice:empty',    'alice:cover',
+  'alice:pleading', 'alice:turned'
+]
+alone alone 6 [ 'board', 446, 30, 14 ] [
+  0, 14, 14, 14, 14, 11, 6, 6, 6, 6,
+  6,  6,  6,  4,  4,  4, 0, 0, 0, 2,
+  1,  0,  0,  3,  3,  0, 0, 0, 0, 0,
+  3,  0,  0,  0,  0,  0, 0, 0, 0, 1,
+  1,  0, 14
+] [
+  'alice:scream',
+  'alice:trapped',
+  'alice:trapped',
+  'alice:leave',
+  'alice:rage',
+  'alice:found'
+]
+7 + 7, R, automatic reload from reserve only, 4 headshot cases and 2 projectiles OK
+Flashlight, dressing, five core hits, pursuit, two summons and supply OK
+Both grabs, damage, held E rejection and repeated presses OK
+Auto reload without striking OK
+Alice reactions 4–9 / 4 impacts / landing collision / empty LMB OK

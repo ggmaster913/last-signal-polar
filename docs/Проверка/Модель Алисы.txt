@@ -1,0 +1,20 @@
+versions 2.16.0 weights and biases 1404
+class correct count agreement_pct
+0 436 440 99.09
+1 310 328 94.51
+2 295 311 94.86
+3 1194 1234 96.76
+4 74 74 100.0
+5 169 172 98.26
+6 709 709 100.0
+7 600 603 99.5
+8 657 660 99.55
+9 562 564 99.65
+10 326 327 99.69
+11 577 578 99.83
+total 5909 6000 majority 1234
+median score gap of the top two rules, matches and errors
+0.41869
+0.00928
+most common mismatch (target, predicted, count)
+3 11 13

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+*.log
+*.zip
+.DS_Store
+__pycache__/
+.venv/
+playwright-report/
+test-results/
+tests/output/
