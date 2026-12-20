@@ -1,19 +1,21 @@
 {
   "name": "last-signal-polar",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 4408 --strictPort",
+    "dev": "vite --port 4418 --strictPort",
     "build": "vite build",
-    "preview": "vite preview --port 4407 --strictPort",
+    "preview": "vite preview --port 4417 --strictPort",
     "test": "node tests/check.mjs",
     "test:browser": "node tests/browser.mjs",
     "test:recovery": "node tests/recovery.cjs",
     "test:campaign": "node tests/campaign.cjs",
     "train:alice": "python3 tools/trace/learn-alice.py",
     "alice": "node tools/trace/alice-stand.mjs",
-    "offline": "node tools/offline.mjs && npm run alice"
+    "offline": "node tools/offline.mjs",
+    "test:speech": "node tests/speech.cjs",
+    "test:voices": "node tests/voices.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

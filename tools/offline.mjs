@@ -37,7 +37,8 @@ const portable = html
   )
   .replace(styles[0], () => "<style>\n" + css + "\n</style>");
 assert(portable.includes(js) && portable.includes(css));
-const target = join("dist","last-signal.html");
+const target = join("..", "Последний сигнал.html");
+assert(!/id="(?:tester|review|immortal)"|Проверка сцен|window\.survivor|testFatalAt|metricsBox/.test(portable), "В сборке есть инструменты проверки");
 writeFileSync(target, portable);
 console.log(
   target,

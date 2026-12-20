@@ -1,0 +1,366 @@
+{
+  "max-wake.mp3": {
+    "sha256": "e873e8f84b8ae24dc53f41aedfd2047130d6ca18fbfb49623d591987e1145870",
+    "caption": "Чёрт… Как же голова болит."
+  },
+  "max-base.mp3": {
+    "sha256": "f1a97bd784b7fb4f9c41279a1860ca00248201b83ac7d494c04916ff4e30c32e",
+    "caption": "Полюс… Хоть бы кто-нибудь выжил."
+  },
+  "max-drawers.mp3": {
+    "sha256": "cec074e38c6248e9eb84257136ce377d0861e72343bff10408606338b43b4c93",
+    "caption": "Надо обыскать ящики. Вдруг там остались патроны."
+  },
+  "max-radio.mp3": {
+    "sha256": "7347da1fc0cc906d59194560a5f663af87f7a1165539b41c277fd34c557e9ef3",
+    "caption": "Рация сдохла. Надо спуститься к генератору."
+  },
+  "max-ooze.mp3": {
+    "sha256": "a81298c12829be7ffbaf3e214c1157d3466a64bfbdbc41f316a211351ad76787",
+    "caption": "Она что, течёт вверх? Как такое вообще возможно?"
+  },
+  "max-blind.mp3": {
+    "sha256": "aa939f4cc871d3fb6a60ffc13161adcc4b13a6fa6a043850ebbb2e4205913c22",
+    "caption": "Да у него глаз нет… Тише, Макс."
+  },
+  "max-dark.mp3": {
+    "sha256": "b17720e22bff5fc0184c9cda1db47a54f6bc9d538b1bab957b241f3ac56583b9",
+    "caption": "Вот зараза. Опять выбило."
+  },
+  "max-mine.mp3": {
+    "sha256": "a3d1655287388e3c970775a63fb12ec0827331e7c1ffe9eafb088f372f63e676",
+    "caption": "Трубы уходят в шахту. Значит, мне вниз."
+  },
+  "max-glass.mp3": {
+    "sha256": "5fd2befb38343076521acea52c517e70b729e1680f18423358fd8cbde6d6add7",
+    "caption": "Господи… Куда она его тащит?"
+  },
+  "max-cabinet.mp3": {
+    "sha256": "3de2e40b19eb35ad8485bd5145c3308d888a3c2187af57a61908f1fe3514d8a5",
+    "caption": "Шкаф на рельсах. Зайду сбоку."
+  },
+  "max-latch.mp3": {
+    "sha256": "96880a9d4a8300e31fe83a99c050f016876bf140f5c9d02a3187b3ee7e640e65",
+    "caption": "Платформу заклинило. Загляну в мастерскую."
+  },
+  "max-cart.mp3": {
+    "sha256": "a93572759755f6c9afe099f1c30b6efc1399cbcc5486ad93cdf4b7b38e8543ee",
+    "caption": "А если подогнать сюда платформу? Вон и пульт."
+  },
+  "max-pull.mp3": {
+    "sha256": "ccf47275be349cbc9d0164484a788b66efc93cb2d814a2a4d587664ddff6ee1f",
+    "caption": "А рукоятки-то нет. Поищу в инструментальной."
+  },
+  "max-crawl.mp3": {
+    "sha256": "ec07be00db4652ad9d64efe1b25b1f5ae82d340206641cd574c50ca2a4cc82ed",
+    "caption": "Низко. Надо пригнуться."
+  },
+  "max-colony.mp3": {
+    "sha256": "aae2eb21ec59ed1c6f5bcb46ba451436385ded5b844fee886ae9e7d293bcca45",
+    "caption": "Да оно живое… А если в него выстрелить?"
+  },
+  "max-noise.mp3": {
+    "sha256": "c54015000d3520200c5421d493f4c05c417c78d75f27681ad4f2c0bcafe4c7a9",
+    "caption": "Чёрт, они на шум лезут!"
+  },
+  "max-spark.mp3": {
+    "sha256": "97ea4471c1e20f88748def981f70e2d7a8d68b3b8f425626b47660fb4586fcb3",
+    "caption": "Есть! Работает."
+  },
+  "max-warning.mp3": {
+    "sha256": "af4449e137b0806d2ccf4acc6d33bb8a854782ada2dd444b87ad5e08a783b4bf",
+    "caption": "Изолятор… Только бы эта дрянь наружу не выбралась."
+  },
+  "max-figure.mp3": {
+    "sha256": "8dd839f6d9ba9a146acd3d408ed5909c7db7f100681d7b583782478dfc6d3ab4",
+    "caption": "Эй! Подожди!"
+  },
+  "max-alone.mp3": {
+    "sha256": "8170e96134fc54bdbd7e9e7ea25d5f6a082b79b93e38149f25d67212067689b4",
+    "caption": "Прости. Я не могу рисковать."
+  },
+  "max-pursuit.mp3": {
+    "sha256": "a4bb2544db56c7db6ffa29fc4b80d138731f077bdc1df23db0e00b6f1672859f",
+    "caption": "Да как она… Чёрт, где лифт?!"
+  },
+  "max-lift.mp3": {
+    "sha256": "e1dcd45416b94fbb25decf7b6db47bb4fede606c7b2f0e1e2be1e83202a8ef05",
+    "caption": "Обопрись на меня. Давай, потихоньку."
+  },
+  "max-hot.mp3": {
+    "sha256": "cc6ca0916619201e6108792387acd24cf35be69a729cc60de096ac0b9feb0b5b",
+    "caption": "Кофе не остыл… Значит, на станции кто-то выжил."
+  },
+  "max-help.mp3": {
+    "sha256": "1795e7f6239f40ead5fc5404a82127ac0f9feb2720b40c864cd3e49e6e9e9d80",
+    "caption": "Говорит Полюс. Заберите нас отсюда!"
+  },
+  "max-lamps.mp3": {
+    "sha256": "4195375823b3698456b56862c585f57453c86d784106175f196d21ec005545a8",
+    "caption": "Так, один у входа. Второй на том конце площадки."
+  },
+  "max-back.mp3": {
+    "sha256": "57907555e8248e355bdb3f15bdbbaf1318049f2035f7657c2b7d58d43ef1ed00",
+    "caption": "Алиса?.. Я же оставил её внизу!"
+  },
+  "max-swarm.mp3": {
+    "sha256": "2b2f8d38c1951f090507667b0e7e2c248f551c8a2e69c98a6cd570594928d3b9",
+    "caption": "Она их зовёт!"
+  },
+  "max-stop.mp3": {
+    "sha256": "33936e6a917cfa84865c9804c3ade072d485dafe141738b1c085ef533f401d26",
+    "caption": "Погоди. Ты же на ногу встать не могла."
+  },
+  "max-final.mp3": {
+    "sha256": "b8be7866949ca7f360f0da357d334fb0cb68fc9c7ceffbb3907cb6bd32825185",
+    "caption": "Взлетай! Быстро!"
+  },
+  "max-hurt.mp3": {
+    "sha256": "b7ad944164f0994cc80327b5ea023a4916d06cab8ac80a90a344aadbd0df50f6",
+    "caption": "Чёрт!"
+  },
+  "max-wrap.mp3": {
+    "sha256": "90dbc9f7dd2015b2ac5ab6fd6637169e80a4745d0a966ac99681fd7f2a7e68cf",
+    "caption": "Всё, затянул. Жить буду."
+  },
+  "max-no.mp3": {
+    "sha256": "116d81b38ddf9246796dd5eba02e107c46a29174694b913f2b3afe721307310f",
+    "caption": "Нет, больше никого. Летим."
+  },
+  "max-saved.mp3": {
+    "sha256": "ceb50c54adf7b60680f235e6cb073ee7ec9815a2ac201d6ed44735180cc24aaf",
+    "caption": "Ушли. Господи, ушли…"
+  },
+  "max-seal.mp3": {
+    "sha256": "e0918e27cf42fcf99b62a6621b17eb54d1ca937ca0b6d10c3016452219dcb8b6",
+    "caption": "Пусть опечатают станцию. Навсегда."
+  },
+  "max-crowd.mp3": {
+    "sha256": "84db6cf13453f5b8479897ecca815a6e4b68a07d279ac05ebc1f2adf80bcfd33",
+    "caption": "Один… второй… Да сколько ж вас тут?"
+  },
+  "max-rush.mp3": {
+    "sha256": "ff6c1414819250cb54ed0cb9766a926a1fbfb97a8c31812c61b6f176b011ba46",
+    "caption": "Чёрт, все сюда рванули!"
+  },
+  "max-pincer.mp3": {
+    "sha256": "c8665115d492fe44d2eba54d59f8f9030af26f0b122156d92fda19fcb603cdf0",
+    "caption": "Обходят с двух сторон!"
+  },
+  "max-lastRounds.mp3": {
+    "sha256": "84dc087dec0098ce6292d4fa3ba083b0d94823041e98f407d5fdb3fa62e3a798",
+    "caption": "Патронов не хватит. Надо уходить!"
+  },
+  "max-clearCrowd.mp3": {
+    "sha256": "cd3fb29e6ca1605b98c467c74a2799175bba2b68b30de703b336c4553361abbf",
+    "caption": "Всё?.. Тихо… Вроде всё."
+  },
+  "max-stagger.mp3": {
+    "sha256": "64f2a746cb03ca5a16cbb2615bf32377055eac1be6fef5fafff6790104e9379a",
+    "caption": "Опять поднимается! Беги, Макс!"
+  },
+  "alice-scream.mp3": {
+    "sha256": "5925bb27595547cf70459141e5a0551974dbc22969cd8bd499870f23c8c1b618",
+    "caption": "На помощь! Здесь кто-нибудь есть?"
+  },
+  "alice-trapped.mp3": {
+    "sha256": "e0753fbfb6822ec2bbe2c528dfb5c075f62ee67325577a274ecd218edf8859e0",
+    "caption": "Я здесь, под балкой! Помоги, прошу тебя!"
+  },
+  "alice-leave.mp3": {
+    "sha256": "6869878908bcac06f1d0d5396bef499dfef6ae7370b2936bd2f0ea57554e2b88",
+    "caption": "Нет… Ты куда? Стой!"
+  },
+  "alice-rage.mp3": {
+    "sha256": "3773c566f8d1c4c3f120a8d732931f2532c09c639caab3176165043a1273f66d",
+    "caption": "Ах ты гнида… Я тебя и без ног догоню."
+  },
+  "alice-foot.mp3": {
+    "sha256": "a5a33b44ff1597788586c293821ed4eb79b356459610efd2fa3dc509af96388d",
+    "caption": "Кажется, я ногу сломала. Помоги встать."
+  },
+  "alice-follow.mp3": {
+    "sha256": "83d374876342f38ba96050169238ee259ba7e957ef03fa46b82af450e70142de",
+    "caption": "Я Алиса. Я тут геолог."
+  },
+  "alice-lab.mp3": {
+    "sha256": "058ca3a45c83ec27d9a843f3eae630d8ff16dbd44bbf66d8e0ffee1623db1051",
+    "caption": "Видишь, за стеклом? Не подходи к нему."
+  },
+  "alice-relay.mp3": {
+    "sha256": "11bb8904e09daf8b5a072dce03e01b9baba064202b5ea03bff53c1b05f50a4b4",
+    "caption": "Держу дверь! Проходи!"
+  },
+  "alice-hurry.mp3": {
+    "sha256": "f0fc4eddf78c4952e0c1f3d30b411c619ca4d63ef0cf2e37539ac7883b9d2b82",
+    "caption": "Макс, скорее! Они уже здесь!"
+  },
+  "alice-found.mp3": {
+    "sha256": "e67caa0db1886310aa475cb2059453be327e166f7ca6321213e1b8166ceac73c",
+    "caption": "Ну вот. А ты думал, не догоню?"
+  },
+  "alice-pleading.mp3": {
+    "sha256": "aefbe252a572e90f71957e6ea572daf601688a059e34d9f39ea7a80600699a16",
+    "caption": "Чего ты ждёшь? Садись давай!"
+  },
+  "alice-turned.mp3": {
+    "sha256": "412417b033c44a2b0eec7e4334ccc3222c482dad1126dd0a6c47c88f877998f1",
+    "caption": "А ведь ты мне нравился."
+  },
+  "alice-behind.mp3": {
+    "sha256": "3e04f141e4df008910760a3071ee3c41dc4a5b56be1a87ba856337cba54702d7",
+    "caption": "Слева, Макс!"
+  },
+  "alice-right.mp3": {
+    "sha256": "aa76e5828130ac2b2196a9896f78cbb7d5192cd7bbafc35fe353dbe68fada33f",
+    "caption": "Макс, справа!"
+  },
+  "alice-flank.mp3": {
+    "sha256": "1b51910d35fc877c75592a27ffe83f097b4a2ece1ec2e5a159ef8d7a9b682f0e",
+    "caption": "За спиной!"
+  },
+  "alice-light.mp3": {
+    "sha256": "da91186576ddbf085502f16fbb1945b1c4a18786c731ad641b2dde6cc315496c",
+    "caption": "Глаза закрой!"
+  },
+  "alice-dodge.mp3": {
+    "sha256": "e076b2f9e03a2ed2c74032e3ced593e3d73d64a2ee12274ed0474edd5b5058fb",
+    "caption": "Берегись!"
+  },
+  "alice-duckout.mp3": {
+    "sha256": "817b3e7edf9433915c67e3733899bf40e8040b165f13183d31f3d35b6c7833b0",
+    "caption": "Макс, в сторону!"
+  },
+  "alice-empty.mp3": {
+    "sha256": "f0d0731cab3e17217ecdaf1161f29221cefb89e6c26a317206a4d526b4fafa51",
+    "caption": "Патроны кончились? Отходи!"
+  },
+  "alice-retreat.mp3": {
+    "sha256": "b174cdde932c343b5064794cc6eee277531c5759a78b7d1b778d49bcb1854d1b",
+    "caption": "Ударь его рукояткой!"
+  },
+  "alice-reload.mp3": {
+    "sha256": "69f554117a9f8819ecb1115685ddb0db184f09a13dc9b8eb708e878a188ad943",
+    "caption": "Перезаряжай, я прикрою!"
+  },
+  "alice-wall.mp3": {
+    "sha256": "393f7701b9270a41490ba01d04e4a57399270c677b9264c94836f1b6492fdad7",
+    "caption": "За угол! Там перезарядишь!"
+  },
+  "alice-stagger.mp3": {
+    "sha256": "9f0d1746bc33f33ee1f1108c13dd141bf8e310edaf176680bdde6ca71c68c47e",
+    "caption": "Теперь отскакивай!"
+  },
+  "alice-breakaway.mp3": {
+    "sha256": "1596f222d504a53c02e60c3992c94564cfc4fcf8d8cdc18330b465172f7fc41e",
+    "caption": "Бежим, пока он не встал!"
+  },
+  "alice-barrel.mp3": {
+    "sha256": "842d63d35588184b58058b132473a84f95d75b31dd534951feb198fb55279e7f",
+    "caption": "Ты чего в меня целишься?"
+  },
+  "alice-easy.mp3": {
+    "sha256": "591a71ac99b84d52501ee83138b1db80a3528a83829a66553cd434bfee1fb412",
+    "caption": "Эй, полегче. Это я."
+  },
+  "alice-slow.mp3": {
+    "sha256": "a58db8a4b03f89d5ac824811095e0a6c8970244e12b90d1aa44384391956543d",
+    "caption": "Макс, не так быстро. Я не успеваю!"
+  },
+  "alice-limp.mp3": {
+    "sha256": "04dd6572efc2f01eae7bb53afc9ddba37b23ae70696df6ee2d8ac61fdd9c2781",
+    "caption": "Постой… Я ноги не чувствую."
+  },
+  "alice-med.mp3": {
+    "sha256": "d4754ddcf62c79976811a83fca129404fd046774e74b9596db9bfc99b44c39af",
+    "caption": "Держи, у меня есть аптечка."
+  },
+  "alice-loot.mp3": {
+    "sha256": "8a11a6190b893cf2e9e6484e8c04e189782e4ec6a1fb67b573738e360ff6fcbe",
+    "caption": "Макс, смотри, патроны!"
+  },
+  "alice-cover.mp3": {
+    "sha256": "7161acdf95015a2c4c9a989dda24ea6c69df48a5b5e2a94f490aec69764ad9fc",
+    "caption": "На этот раз я тебя прикрою."
+  },
+  "alice-focus.mp3": {
+    "sha256": "446119da7716b0dc457851672f5b0a90856c219b999ce1256fda829723ea0563",
+    "caption": "Спокойно. Я их задержу."
+  },
+  "alice-sharp.mp3": {
+    "sha256": "eee6b8b7bbef42cdc9bbd10578243a007dcb66b0a2aa35fc988958a251f405b1",
+    "caption": "Да ты ни разу не промазал! Где так стрелять научился?"
+  },
+  "alice-steady.mp3": {
+    "sha256": "58c58f583b05c4dca428d53a2afb3af3caffe9945d2bfb9fd655e29c34f7f282",
+    "caption": "Да ты их и близко не подпустил!"
+  },
+  "alice-thanks.mp3": {
+    "sha256": "cadf813947f54cfe549bda49bf71116594cbcf73a321bac8070b763d8cac469f",
+    "caption": "Ловко ты их. Выберемся, с меня кофе."
+  },
+  "alice-breathe.mp3": {
+    "sha256": "0eca54ba919ed6b8dd1558f742ebe5d7eb0424c9cbd1985c79e9606062096940",
+    "caption": "Макс, дыши. Я рядом. Мы выберемся."
+  },
+  "alice-brave.mp3": {
+    "sha256": "c2fc875694e9f9bc9c7204ec99c0da8375df17165ee53c5e76754e9ca01a4b0d",
+    "caption": "Досталось тебе. Держись за меня."
+  },
+  "alice-breathless.mp3": {
+    "sha256": "631c2c5c023ab28c3cae87e3f0a082da72e1bff18d82ce45675daa9b11e72c97",
+    "caption": "Слышишь? Тихо… Кажется, отбились."
+  },
+  "alice-air.mp3": {
+    "sha256": "961d694f0a81397575e1c83c703685257d6330ffde74b916af697f16b6c11e75",
+    "caption": "Меняем курс."
+  },
+  "alice-city.mp3": {
+    "sha256": "1dca00c1c3cd3f72340d93461ffd3cee7812d9512fca16cd95a08582919242ec",
+    "caption": "В ближайший город. Живо."
+  },
+  "pilot-incoming.mp3": {
+    "sha256": "3dfdfb585fce4e961ad2ee817fbc9f6739e18b3da505834775548543dcf474ae",
+    "caption": "Полюс, вижу крышу. Зажгите оба посадочных огня."
+  },
+  "pilot-hold.mp3": {
+    "sha256": "b111b9ac46bcf0b67a090a1174f1af33e8f51af23b143b2fb02755970695c42f",
+    "caption": "Вижу огни. Захожу на посадку."
+  },
+  "pilot-drop.mp3": {
+    "sha256": "def7773d01de8ca4f8e728e96b2e2933be82e1edd5d51685c16a12da5ee87e64",
+    "caption": "Сбросил патроны! Ищи оранжевый ящик!"
+  },
+  "pilot-run.mp3": {
+    "sha256": "79132d042d7e94c8fb6ea392d7cb1041e94e9a488c559c2fdfe1b8bee038bc0c",
+    "caption": "На борт! Живо!"
+  },
+  "pilot-ride.mp3": {
+    "sha256": "d372eb1ccb461e4286363659b18ef09a85af56a35624df234f21b8654026eb8d",
+    "caption": "Ну что, домой?"
+  },
+  "pilot-where.mp3": {
+    "sha256": "55334a4d948bd3197237ed1346cb66efa4633736a3bc53fbcd47614438c4ac43",
+    "caption": "Куда?!"
+  },
+  "pilot-clear.mp3": {
+    "sha256": "75677b2efcb108ab55ceba27ec4a1d0ce0056a929574b327dd1cb1e33d00dee3",
+    "caption": "Станция на карантине. Всех забрали?"
+  },
+  "pilot-single.mp3": {
+    "sha256": "4381f3acfa2dbeb1934d72fe656de11700f631c02054d8194325a82e5c62ebbe",
+    "caption": "Седьмой на связи. Забрал одного."
+  },
+  "pilot-copy.mp3": {
+    "sha256": "002f0d90608e58256c59d59a67314d642eee5739abe8af7185fdb1f9a81db662",
+    "caption": "Принял. Ложусь на курс."
+  },
+  "alarm-alert.mp3": {
+    "sha256": "154ac60acd988bca7a66763065fa0a1e0cd148d875c2d8dff8b28b05c439f758",
+    "caption": "Внимание. Разгерметизация. Переход на аварийное питание."
+  },
+  "alarm-gate.mp3": {
+    "sha256": "1a3cb886e85c7994fe78db04a206e6ed83f5b6797fda2b31cacb80e51d627fd5",
+    "caption": "Карантин. Выход на поверхность запрещён."
+  }
+}

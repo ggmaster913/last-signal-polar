@@ -161,14 +161,6 @@ export function hunt(m, g, dt, c) {
     return;
   }
   const seen = w.nav.clear(m, p, 0.2);
-  if (g.preview) {
-    if (m.wind > 0) {
-      m.wind -= dt;
-      if (m.wind <= 0) m.strike = 0.49;
-    }
-    m.art.animate(m, t);
-    return;
-  }
   if (!sense(m, g, dt, seen)) return;
   if (g.grab && d < 2.1) {
     m.wind = 0;

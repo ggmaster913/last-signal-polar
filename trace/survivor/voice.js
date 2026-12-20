@@ -8,13 +8,11 @@ let player,
   context,
   analyser,
   values,
+  active = false,
   serial = 0;
 export function stopVoice() {
-  serial++;
-  if (player) {
-    player.pause();
-    player.currentTime = 0;
-  }
+  active = false;
+  pauseVoice();
 }
 export function prepare() {
   if (!context && window.AudioContext) {
@@ -30,24 +28,26 @@ export function prepare() {
   }
   if (context?.state === "suspended") context.resume().catch(() => {});
 }
-export function speak(id, line, error) {
+function startVoice() {
+  const token = ++serial;
+  player.volume = settings.volume / 100;
+  player.play().catch(() => {
+    // Pausing during initial buffering also rejects play(). It must not
+    // invalidate this line on resume, or a different line already playing.
+    if (token === serial) active = false;
+  });
+}
+export function speak(id, line) {
   stopVoice();
-  if (settings.muted) return;
-  const token = serial;
+  const file = files["./tapes/" + id + "-" + line + ".mp3"];
+  if (settings.muted || !file) return;
   try {
     prepare();
-    player.volume = settings.volume / 100;
-    const file = files["./tapes/" + id + "-" + line + ".mp3"];
-    if (!file) {
-      player.removeAttribute("src");
-      return;
-    }
     player.src = file;
-    player.play().catch(() => {
-      if (token === serial) error();
-    });
+    active = true;
+    startVoice();
   } catch {
-    error();
+    active = false;
   }
 }
 export function amplitude() {
@@ -59,17 +59,16 @@ export function amplitude() {
 }
 export function voiceState() {
   return {
-    duration: player?.duration || 0,
-    position: player?.currentTime || 0,
-    ended: !player?.src || !!player.ended,
+    duration: active && Number.isFinite(player.duration) ? player.duration : 0,
+    position: active ? player.currentTime : 0,
+    ended: !active || player.ended || !!player.error,
   };
 }
 export function pauseVoice() {
+  serial++;
   player?.pause();
 }
 export function resumeVoice() {
-  if (player?.src && !settings.muted) {
-    player.volume = settings.volume / 100;
-    player.play().catch(() => {});
-  }
+  if (settings.muted) stopVoice();
+  else if (!voiceState().ended) startVoice();
 }

@@ -10,7 +10,7 @@ const folder = path.resolve("tests/output/maps");
   });
   try {
     const page = await browser.newPage();
-    await page.goto("http://127.0.0.1:4408/");
+    await page.goto("http://127.0.0.1:4418/");
     await page.waitForSelector("#play");
     fs.mkdirSync(folder, { recursive: true });
     let all = [];

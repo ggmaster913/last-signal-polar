@@ -283,13 +283,30 @@ export function film(g, kind) {
     look = new T.Vector3(),
     blood = document.querySelector("#blood");
   const departure = city && g.world.depart ? 4.8 : 0;
+  // Keep the gunshots and input window on their own continuous timeline.
+  // Only stretch the quiet shots when the current take needs more room.
+  const cuts = cues
+    .filter(([when, id]) => id !== "fx" && (when > 1 || (city && departure)))
+    .map(([when]) => when);
+  if (city) cuts.push(1.49);
+  cuts.push(runtime - 1.1);
+  cuts.sort((a, b) => a - b);
+  let extra = 0;
   let last = -departure - 0.01;
   return {
     scene,
     kind,
     runtime: runtime + departure,
-    tick(elapsed, dt) {
-      const seconds = elapsed - departure;
+    tick(elapsed, dt, remaining = 0) {
+      if (remaining > 0) {
+        const cut = cuts.find((at) => at > last);
+        if (cut !== undefined && remaining > cut - last) {
+          const advance = Math.min(dt, (cut - last) * dt / (remaining + dt));
+          extra += dt - advance;
+          this.runtime = runtime + departure + extra;
+        }
+      }
+      const seconds = elapsed - extra - departure;
       for (const [when, id, line] of cues)
         if (
           last < Math.max(-departure, when) &&
@@ -299,7 +316,7 @@ export function film(g, kind) {
       last = seconds;
       if (seconds < 0) {
         this.scene = g.world.scene;
-        g.world.depart(g, elapsed, dt);
+        g.world.depart(g, elapsed - extra, dt);
         return Math.max(0, 1 - elapsed / 0.34, 1 + seconds / 0.18);
       }
       this.scene = scene;

@@ -24,17 +24,14 @@ const path = require("node:path");
           quality: 90,
         });
     };
-    const scene = async (i) => {
-      await p.keyboard.press("F8");
-      await p
-        .locator("#review section")
-        .first()
-        .locator("button")
-        .nth(i)
-        .click();
-      await p.waitForFunction(() => !!document.pointerLockElement);
-    };
-    await p.goto(process.env.GAME_URL || "http://127.0.0.1:4408/");
+    await require("./simulation.cjs")(p);
+    const enterStation = () => p.evaluate(()=>{
+      const {g,place,advance,step}=survivor;
+      place({...g.s,floor:1,phase:"radio",hp:100,ammo:14,mag:7},{x:0,z:-1.2,yaw:0});
+      g.shield=0;
+      advance("radio");
+      step(.02);
+    });
     await p.click("#play");
     const get = () =>
       p.evaluate(() => {
@@ -78,7 +75,7 @@ const path = require("node:path");
     assert.ok(
       after[1] < start[1] - 1 && after[2] === 0 && Math.abs(after[6]) < 0.025,
     );
-    await scene(0);
+    await p.evaluate(()=>survivor.restore(true));
     const restart = await p.evaluate(() => {
       const { g, step } = survivor;
       const before = g.p.z;
@@ -91,12 +88,12 @@ const path = require("node:path");
       return [g.p.x, g.p.y, g.p.z - before, g.p.duck, g.p.step];
     });
     assert.deepEqual(restart, [0, 0, 0, 0, 0]);
-    await scene(24);
+    await p.evaluate(()=>Object.assign(survivor.g.p,{x:.1,z:-.62,yaw:-.11}));
     await p.keyboard.down("KeyW");
     await p.waitForTimeout(330);
     await p.keyboard.up("KeyW");
     assert.ok((await get())[1] < -0.74);
-    await scene(28);
+    await enterStation();
     for (const pose of ["jump", "crouch", "aim"]) {
       const log = await p.evaluate((pose) => {
         const { g, step, keys } = survivor;
@@ -150,9 +147,9 @@ const path = require("node:path");
           log.moved &&
           log.reset,
       );
-      await scene(28);
+      await enterStation();
     }
-    await scene(47);
+    await p.evaluate(()=>survivor.g.hurt({damage:550,x:2,z:-1.8}));
     await p.waitForFunction(() => survivor.g.death > 0, null, {
       timeout: 6500,
     });
@@ -167,7 +164,7 @@ const path = require("node:path");
     await pic("recovered15");
     assert.ok(await p.evaluate(() => survivor.g.s.hp > 0 && !survivor.g.death));
     assert.deepEqual(errors, []);
-    console.log("Opening, release, jump, crouch, aim, recovery, preview OK");
+    console.log("Opening, release, jump, crouch, aim, recovery OK");
   } finally {
     await b.close();
   }

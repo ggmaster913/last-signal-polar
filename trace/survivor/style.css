@@ -411,87 +411,9 @@ kbd {
   border-color: #ff871b;
   box-shadow: 0 0 10px #ff651c99;
 }
-#review {
-  margin: auto;
-  width: min(92vw, 890px);
-  max-height: 92vh;
-  padding: clamp(16px, 4vw, 44px);
-  background: #0d171ff7;
-  color: #e9ecec;
-  border: 1px solid #6e7c84;
-  overflow: auto;
-}
-#review::backdrop {
-  background: #030810bc;
-}
-#review h2 {
-  margin: 12px 0 0;
-  font-size: 22px;
-  letter-spacing: 0.06em;
-}
-#review section {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(166px, 100%), 1fr));
-  gap: 5px;
-}
-#review .exit {
-  float: right;
-  width: auto;
-  background: none;
-  color: #deb087;
-}
-#review button {
-  background: #22303a;
-  font: 600 14px Arial;
-  min-width: 0;
-  padding: 12px 9px;
-}
-#review button:hover {
-  background: #46575f;
-  border-color: #e9ad76;
-}
-#difficultyHint,
-#testMode {
+#difficultyHint {
   color: #fac291;
   font-size: 13px;
-}
-#immortal {
-  position: absolute;
-  bottom: 15%;
-  left: 5%;
-  font:
-    bold 12px Menlo,
-    monospace;
-  background: #251817db;
-  padding: 6px;
-  color: #ffc183;
-}
-#review p {
-  color: #a9bbc2;
-}
-#review fieldset {
-  align-items: center;
-  flex-wrap: wrap;
-  display: flex;
-  gap: 24px;
-  border: none;
-  padding: 18px 0;
-}
-#review label {
-  display: flex;
-  gap: 8px;
-  width: auto;
-}
-#review input {
-  margin: 0;
-  width: 18px;
-}
-#metricsBox {
-  inset: auto 1vw 1vh auto;
-  font: 13px Menlo;
-  background: #07131cbb;
-  padding: 0.5em;
-  pointer-events: none;
 }
 #hud.ride > *:not(#caption):not(#task):not(#objective):not(#note) {
   display: none;
@@ -673,9 +595,6 @@ body:has(#hud.movie) #blood {
     0 59%
   );
   margin-right: 0.52em;
-}
-#tester {
-  opacity: 0.79;
 }
 #dialplate {
   position: absolute;

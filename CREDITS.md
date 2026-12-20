@@ -1,6 +1,6 @@
 # Источники и лицензии · Последний сигнал
 
-Сборка 18 предназначена для учебной сдачи. В каталоге `licenses/` сохранены уведомления об авторских правах. Для ресурсов Creative Commons ниже указаны авторы, ссылки и внесённые изменения.
+Сборка 19 учебного проекта. В каталоге `licenses/` сохранены уведомления об авторских правах. Для ресурсов Creative Commons ниже указаны авторы, ссылки и внесённые изменения.
 
 ## Модели и материалы
 
@@ -11,14 +11,16 @@
 
 ## Русская речь
 
-Все 91 реплика в [сценарии](trace/survivor/lines.js) синтезированы локально с помощью [Silero Models v5_6_ru](https://github.com/snakers4/silero-models#v5) от Silero Team. [Файл лицензии Silero Models](https://github.com/snakers4/silero-models/blob/master/LICENSE) указывает [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Сама модель синтеза в поставку не входит. В игре используются готовые MP3. Уровень речи выровнен, для рации ограничена полоса частот, для оповещений станции добавлено эхо.
+В [сценарии](trace/survivor/lines.js) 91 реплика. Голоса персонажей созданы по описанию в [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) и продолжены по выбранным синтетическим образцам в [Qwen3-TTS Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base). Обе модели разработала Qwen Team. Для локального синтеза использованы [MLX Audio](https://github.com/Blaizzy/mlx-audio) и FFmpeg для обработки пауз, громкости и окраски радио. В сборку включены только готовые игровые записи.
 
-| Роль | Голос | Число файлов |
+| Роль | Выбранная проба | Число файлов |
 | --- | --- | ---: |
-| Макс | aidar | 40 |
-| Алиса | xenia | 40 |
-| Пилот | eugene | 9 |
-| Станция | kseniya | 2 |
+| Макс | 1 · Вполголоса | 40 |
+| Алиса | 2 · На бегу | 40 |
+| Пилот | 1 · Командный голос | 9 |
+| Станция | kseniya · сборка 18 | 2 |
+
+Два объявления станции синтезированы с помощью [Silero Models v5_6_ru](https://github.com/snakers4/silero-models#v5) от Silero Team. [Файл лицензии Silero Models](https://github.com/snakers4/silero-models/blob/master/LICENSE) указывает [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Сохранены обработка громкости, ограничение частот и эхо из предыдущей сборки.
 
 ## Эффекты
 

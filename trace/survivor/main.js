@@ -21,7 +21,6 @@ import { build, captive } from "./stage.js";
 import { crowd } from "./crowd.js";
 import { chasing, stopPursuer, pursuit } from "./pursuit.js";
 import { partner, record } from "./partner.js";
-import { review } from "./review.js";
 import { searchDrawer } from "./storage.js";
 import { noise, cue, populate, snapshot, wake, direct } from "./ecology.js";
 import { view } from "./events.js";
@@ -83,7 +82,7 @@ let checkpoint,
   secondary = false,
   tap = 0,
   answer = "",
-  timeTalk = 0,
+  speech = null,
   returnAt = 0;
 try {
   checkpoint = JSON.parse(localStorage.getItem(slot));
@@ -155,7 +154,7 @@ const g = {
   hurt(m) {
     if (g.grab && !m.crush) return;
     const damage = Math.round(m.damage * g.mode.damage);
-    if (g.god || g.death || g.shield > 0) return;
+    if (g.death || g.shield > 0) return;
     const s = g.s,
       b = s.brain;
     s.hp = Math.max(0, s.hp - damage);
@@ -288,42 +287,56 @@ function fallView(dt) {
 function silence() {
   stopVoice();
   g.speaker = "";
+  speech = null;
   queue.length = 0;
   $("caption").textContent = "";
 }
+function readingTime(text) {
+  return Math.max(1.35, Math.min(3.9, 0.6 + text.length / 15));
+}
 function dialogue(dt) {
-  timeTalk += dt;
-  const stat = voiceState();
-  if (
-    g.speaker &&
-    timeTalk > (stat.duration ? 1.28 : 1.78) &&
-    (settings.muted ||
-      stat.ended ||
-      timeTalk > Math.max(3.6, stat.duration + 0.27))
-  ) {
+  if (speech) {
+    speech.age += dt;
+    const { position, duration, ended } = voiceState();
+    if (position > speech.position) {
+      speech.position = position;
+      speech.stalled = 0;
+    } else speech.stalled += dt;
+    // Wait for the real media clock. A slow load, dropped frame or pause
+    // must not eat the end of a word. Only abandon genuinely stuck playback.
+    if (!ended && speech.stalled >= 4) stopVoice();
+    if (!ended && speech.stalled < 4) {
+      speech.audible = true;
+      return Math.max(0.12, duration - position + 0.12, 1.28 - speech.age);
+    }
+    const silent = settings.muted || !speech.audible || position === 0;
+    speech.tail ??= silent ? speech.read : Math.max(1.28, speech.age + 0.12);
+    if (speech.age < speech.tail) return speech.tail - speech.age;
+    speech = null;
     g.speaker = "";
     $("caption").textContent = "";
   }
-  if (!g.speaker && queue.length) {
-    const [id, line] = queue.shift();
-    g.speaker = id;
-    timeTalk = 0;
-    $("caption").innerHTML =
-      "<small>" +
-      { alice: "Алиса", pilot: "Борт 07", alarm: "Станция", max: "Макс" }[id] +
-      "</small>" +
-      lines[id][line];
-    speak(id, line, () => {});
-  }
+  if (!queue.length) return 0;
+  const [id, line] = queue.shift();
+  g.speaker = id;
+  const text = lines[id][line];
+  speech = { age: 0, position: 0, stalled: 0, read: readingTime(text) };
+  $("caption").innerHTML =
+    "<small>" +
+    { alice: "Алиса", pilot: "Борт 07", alarm: "Станция", max: "Макс" }[id] +
+    "</small>" +
+    text;
+  speak(id, line);
+  return speech.read;
 }
-function saveGame(initialPreview = false) {
+function saveGame() {
   if (
     g.world.travel ||
     g.death ||
     g.film ||
     g.grab ||
     g.heal ||
-    (!initialPreview && g.s.abandoned && g.s.floor === -2 && g.s.pursuit > 4)
+    (g.s.abandoned && g.s.floor === -2 && g.s.pursuit > 4)
   )
     return;
   const { x, z, yaw, pitch } = g.p;
@@ -335,10 +348,6 @@ function saveGame(initialPreview = false) {
     residents: snapshot(g),
     seen: [...g.seen],
   });
-  if (g.testing) {
-    g.testSave = point;
-    return;
-  }
   checkpoint = point;
   try {
     localStorage.setItem(slot, JSON.stringify(checkpoint));
@@ -369,7 +378,6 @@ function place(s, p, a) {
   $("struggle").hidden = true;
   g.aimAt = g.shoveAt = -Infinity;
   for (const o of g.world.globs || []) o.visible = false;
-  g.preview = false;
   g.crowd = null;
   g.focus = null;
   g.walkSpeed = 0;
@@ -385,7 +393,6 @@ function place(s, p, a) {
     p.x === snowStart.x &&
     p.z === snowStart.z;
   g.collapse = null;
-  g.testFatalAt = 0;
   s.mag = min(s.ammo, s.mag ?? 7, 7);
   g.reload = 0;
   g.blockGun = 0;
@@ -451,8 +458,8 @@ function restore(fresh = false, defeated = false) {
   silence();
   clearKeys();
   const data =
-    !fresh && (g.testing ? g.testSave : checkpoint)
-      ? structuredClone(g.testing ? g.testSave : checkpoint)
+    !fresh && checkpoint
+      ? structuredClone(checkpoint)
       : { s: initial(), p: snowStart, seen: [], left: 0 };
   g.seen = new Set(data.seen);
   if (heard) {
@@ -1194,7 +1201,6 @@ function hud() {
     if ($("struggle b").textContent !== label)
       $("struggle b").textContent = label;
   }
-  $("immortal").hidden = !(g.testing && g.god);
   $("hp").textContent = s.hp;
   $("med").textContent = "Q  + " + s.kits;
   $("meter i").style.width = s.hp + "%";
@@ -1240,7 +1246,11 @@ function hud() {
     fx("sir");
 }
 function end(kind) {
-  silence();
+  // A fast boarding decision can precede the end of the last exchange.
+  // Finish it in the establishing shot. Discard only stale combat callouts.
+  const finalLines = kind === "city" ? ["stop", "pleading"] : ["final"];
+  for (let i = queue.length - 1; i >= 0; i--)
+    if (!finalLines.includes(queue[i][1])) queue.splice(i, 1);
   clearKeys();
   $("blood").style.setProperty("--hit", "0");
   g.film = film(g, kind);
@@ -1279,8 +1289,9 @@ function simulation(dt) {
   g.t += dt;
   g.age += dt;
   if (g.film) {
-    dialogue(dt);
-    css("black", g.film.tick(g.age, dt));
+    let remaining = dialogue(dt);
+    for (const [id, line] of queue) remaining += readingTime(lines[id][line]);
+    css("black", g.film.tick(g.age, dt, remaining));
     if (g.age >= g.film.runtime) finish();
     return;
   }
@@ -1344,17 +1355,6 @@ function simulation(dt) {
     g.gait += dt * min(9.4, g.walkSpeed * 2.52);
     eye(dt);
     g.world.tick(g, dt);
-    if (g.testing && g.testFatalAt && g.t >= g.testFatalAt) {
-      g.testFatalAt = 0;
-      const god = g.god;
-      g.god = false;
-      try {
-        g.hurt({ x: g.p.x + 1.5, z: g.p.z - 1, damage: 160 });
-      } finally {
-        g.god = god;
-      }
-      if (g.death) return;
-    }
     fight(dt);
     if (g.death) return;
     if (!g.grab) {
@@ -1419,7 +1419,6 @@ function frame(now) {
   }
   if (!g.film) g.world.shadowFrame?.(camera, g.t, !g.title && g.flash);
   renderer.render(g.film?.scene || g.world.scene, camera);
-  stats(now, renderer);
   if (!paused) drawHands(renderer, g);
   requestAnimationFrame(frame);
 }
@@ -1461,12 +1460,11 @@ mode.onchange = () => {
   } catch {}
 };
 const theme = $("theme");
-const requested = new URLSearchParams(location.search).get("menu");
 let pref;
 try {
   pref = localStorage.getItem("polar.menu.11");
 } catch {}
-theme.value = [requested, pref, "snow"].find((t) =>
+theme.value = [pref, "snow"].find((t) =>
   ["radio", "snow", "cctv"].includes(t),
 );
 $("menu").dataset.style = theme.value;
@@ -1510,7 +1508,6 @@ function play(fresh) {
   // Soundscape is mixed by the station audio bus.
   volume();
   if (g.title || fresh) {
-    g.god = g.testing = false;
     if (g.title && $("eyebrow").textContent.includes("Финал")) {
       g.world.dispose();
       g.world = null;
@@ -1666,73 +1663,9 @@ window.addEventListener("mousemove", (e) => {
   g.p.yaw -= e.movementX * k;
   g.p.pitch = max(-1.39, min(1.42, g.p.pitch - e.movementY * k));
 });
-const stats = review(g, {
-  silence,
-  menu,
-  resume: () => play(false),
-  save: () => saveGame(true),
-  back() {
-    g.testing = false;
-    g.god = false;
-    g.title = false;
-    $("lastChance").replaceChildren();
-    g.film = null;
-    $("hud").className = "";
-    restore(!checkpoint);
-    play(false);
-  },
-  test(s, p, god) {
-    silence();
-    clearKeys();
-    $("lastChance").replaceChildren();
-    g.film = null;
-    g.title = false;
-    g.testing = true;
-    g.god = god;
-    g.seen = new Set();
-    $("hud").className = "";
-    g.world.dispose();
-    g.world = null;
-    Object.assign(g, {
-      death: 0,
-      age: 0,
-      flash: true,
-      fade: 0.25,
-      shake: 0,
-      throb: 0,
-      shield: 0,
-      cd: 0,
-      bright: 0,
-      zoom: 0,
-      left: 0,
-      blink: 0,
-      kick: 0,
-      reload: 0,
-    });
-    place(s, p);
-    g.note("");
-    advance(s.phase);
-    play(false);
-  },
-});
 place(g.s, g.p);
 if (checkpoint) $("play").textContent = "Продолжить";
 menu();
-if (import.meta.env.DEV)
-  window.survivor = {
-    g,
-    mission,
-    step: simulation,
-    place,
-    restore,
-    get save() {
-      return checkpoint;
-    },
-    advance,
-    keys,
-    play,
-    interact,
-  };
 requestAnimationFrame(frame);
 // Tile a single monochrome noise texture. No audio and no per-frame canvas readback.
 {
